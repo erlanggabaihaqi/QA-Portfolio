@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,56 +8,61 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-  --bg: #EEEEEE;
+:root {
+  --bg: #F4F4F2;
   --surface: #FFFFFF;
-  --text: #232931;
-  --muted: #393E46;
-  --border: #D5D5D5;
-  --accent-color: #4ECCA3;
-  --accent-light: #E0F7F1;
-  --tag-bg: #DCDCDC;
-  --tag-text: #232931;
+  --text: #0B0B0C;
+  --muted: #5A5A5F;
+  --border: #DADAD6;
+  --accent-color: #C6F432;
+  --accent-text: #5C7A00;
+  --on-accent: #0B0B0C;
+  --accent-light: #EAEAE6;
+  --tag-bg: #E6E6E1;
+  --tag-text: #0B0B0C;
 }
 
 [data-theme="dark"] {
-  --bg: #232931;
-  --surface: #393E46;
-  --text: #EEEEEE;
-  --muted: #9AA5B4;
-  --border: #393E46;
-  --accent-color: #4ECCA3;
-  --accent-light: #2E3740;
-  --tag-bg: #2E3740;
-  --tag-text: #EEEEEE;
+  --bg: #0B0B0C;
+  --surface: #141416;
+  --text: #FFFFFF;
+  --muted: #A1A1A6;
+  --border: #2E2E32;
+  --accent-color: #C6F432;
+  --accent-text: #C6F432;
+  --on-accent: #0B0B0C;
+  --accent-light: #1C1C1F;
+  --tag-bg: #1C1C1F;
+  --tag-text: #FFFFFF;
 }
 
 [data-theme="dark"] nav {
-  background: rgba(35,41,49,0.92);
+  background: rgba(11,11,12,0.92);
 }
-  [data-theme="dark"] .stat-card,
-  [data-theme="dark"] .skill-group {
-  background: #2E3740;
-  border-color: #4A5260
-  }
-  ;,
-  [data-theme="dark"] .project-item,
-  [data-theme="dark"] .resume-box {
+
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .project-item {
   background: var(--surface);
   border-color: var(--border);
-  }
-  [data-theme="dark"] .resume-box {
-  background: #2E3740;
-  }
-  [data-theme="dark"] .tag {
-  background: #3D4451;
-  color: var(--text);
-  }
-  [data-theme="dark"] .tag.highlight {
+}
+
+[data-theme="dark"] .skill-group,
+[data-theme="dark"] .resume-box {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border: 1px solid var(--border);
+}
+
+[data-theme="dark"] .tag.highlight {
   background: var(--accent-color);
-  color: #232931;
-  }
-  html { scroll-behavior: smooth; }
+  color: var(--on-accent);
+  border-color: var(--accent-color);
+}
 
   body {
     font-family: 'DM Sans', sans-serif;
@@ -69,16 +74,16 @@
   }
 
   .nav-links a.active {
-    color: var(--bg);
-    background: var(--accent-color);
-    padding: 4px 10px;
-    border-radius: 4px;
-  }
+  color: var(--on-accent);
+  background: var(--accent-color);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
 
   /* NAV */
   nav {
   position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(248,247,244,0.92);
+  background: rgba(244,244,242,0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   z-index: 100;
@@ -127,28 +132,7 @@
     background: var(--text); border-radius: 2px;
     transition: all 0.2s;
   }
-
-  .theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--muted);
-  transition: background 0.2s, color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.theme-toggle:hover { 
-  background: var(--accent-light); 
-  color: var(--text);
-}
-
+  
   /* SECTIONS */
   section { scroll-margin-top: 56px; }
   .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
@@ -192,9 +176,9 @@
     margin-bottom: 1.5rem;
   }
   .hero-title em {
-    font-style: italic;
-    color: var(--accent-color);
-  }
+  font-style: italic;
+  color: var(--accent-text);
+}
   .hero-desc {
     font-size: 17px;
     color: var(--muted);
@@ -218,10 +202,11 @@
   transition: opacity 0.2s;
   border: none; cursor: pointer;
   }
-  .btn-primary:hover { 
+  .btn-primary:hover {
   opacity: 1;
-  background: var(--accent-color); 
-  }
+  background: var(--accent-color);
+  color: var(--on-accent);
+}
 
   .btn-secondary {
   display: inline-flex; align-items: center; gap: 8px;
@@ -342,9 +327,9 @@
   }
   .project-arrow:hover {
   background: var(--accent-color);
-  color: var(--bg);
+  color: var(--on-accent);
   border-color: var(--accent-color);
-  }
+}
   .project-type {
     font-size: 11px;
     font-weight: 500;
@@ -456,7 +441,6 @@
     <li><a href="#contact" onclick="closeNav()">Contact</a></li>
   </ul>
   <div style="display:flex; align-items:center; gap:12px;">
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀️ Light</button>
     <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
@@ -743,13 +727,6 @@ function toggleTheme() {
     localStorage.setItem('theme', 'dark');
   }
 }
-
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-  document.documentElement.setAttribute('data-theme', 'dark');
-  document.getElementById('themeToggle').innerHTML = '🌙 Dark';
-}
 </script>
-
 </body>
 </html>

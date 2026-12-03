@@ -1,732 +1,915 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erlangga — QA Engineer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Erlangga Baihaqi — QA Engineer based in Jakarta. Web, mobile, and API testing, expanding into test automation.">
+  <meta name="theme-color" content="#0B0B0C">
+  <title>Erlangga Baihaqi | QA Portfolio</title>
 
-:root {
-  --bg: #F4F4F2;
-  --surface: #FFFFFF;
-  --text: #0B0B0C;
-  --muted: #5A5A5F;
-  --border: #DADAD6;
-  --accent-color: #C6F432;
-  --accent-text: #5C7A00;
-  --on-accent: #0B0B0C;
-  --accent-light: #EAEAE6;
-  --tag-bg: #E6E6E1;
-  --tag-text: #0B0B0C;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 
-[data-theme="dark"] {
-  --bg: #0B0B0C;
-  --surface: #141416;
-  --text: #FFFFFF;
-  --muted: #A1A1A6;
-  --border: #2E2E32;
-  --accent-color: #C6F432;
-  --accent-text: #C6F432;
-  --on-accent: #0B0B0C;
-  --accent-light: #1C1C1F;
-  --tag-bg: #1C1C1F;
-  --tag-text: #FFFFFF;
-}
+  <style>
+    /* ==========================================================================
+       1. Design tokens
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
 
-[data-theme="dark"] nav {
-  background: rgba(11,11,12,0.92);
-}
+      /* Colors */
+      --bg: #0B0B0C;
+      --surface: #141416;
+      --surface-hover: #1C1C1F;
+      --text: #FFFFFF;
+      --muted: #A1A1A6;
+      --border: #2E2E32;
+      --accent: #C6F432;
+      --on-accent: #0B0B0C;
+      --success: #2D9D5F;
+      --nav-bg: rgba(11, 11, 12, 0.92);
 
-[data-theme="dark"] .stat-card,
-[data-theme="dark"] .project-item {
-  background: var(--surface);
-  border-color: var(--border);
-}
+      /* Typography */
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
 
-[data-theme="dark"] .skill-group,
-[data-theme="dark"] .resume-box {
-  background: var(--bg);
-  border-color: var(--border);
-}
+      /* Layout */
+      --nav-height: 56px;
+      --container-width: 860px;
 
-[data-theme="dark"] .tag {
-  background: var(--tag-bg);
-  color: var(--tag-text);
-  border: 1px solid var(--border);
-}
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+    }
 
-[data-theme="dark"] .tag.highlight {
-  background: var(--accent-color);
-  color: var(--on-accent);
-  border-color: var(--accent-color);
-}
+    /* ==========================================================================
+       2. Reset & base
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  .nav-links a.active {
-  color: var(--on-accent);
-  background: var(--accent-color);
-  padding: 4px 10px;
-  border-radius: 4px;
-}
+    body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* NAV */
-  nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(244,244,242,0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  z-index: 100;
-  padding: 0 2rem;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 56px;
-  gap: 2rem;
-}
-  .nav-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    color: var(--accent-color);
-    text-decoration: none;
-  }
-  
-  .nav-links { 
-  display: flex; 
-  gap: 2rem; 
-  list-style: none;
-  flex: 1;
-  justify-content: center;
-  }
-  .nav-links a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: color 0.2s;
-  text-transform: uppercase;
-  }
-  .nav-links a:hover { color: var(--text); }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-  /* HAMBURGER (mobile) */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 4px;
-  }
-  .hamburger span {
-    display: block; width: 22px; height: 2px;
-    background: var(--text); border-radius: 2px;
-    transition: all 0.2s;
-  }
-  
-  /* SECTIONS */
-  section { scroll-margin-top: 56px; }
-  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding-top: 56px;
-  }
-  .hero-inner { padding: 5rem 0 4rem; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 4px 14px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-  }
-  .status-dot {
-    width: 7px; height: 7px;
-    background: #2D9D5F;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  .hero-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(42px, 6vw, 68px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 1.5rem;
-  }
-  .hero-title em {
-  font-style: italic;
-  color: var(--accent-text);
-}
-  .hero-desc {
-    font-size: 17px;
-    color: var(--muted);
-    max-width: 540px;
-    line-height: 1.75;
-    margin-bottom: 2.5rem;
-  }
-  .hero-cta {
-    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-  }
+    /* ==========================================================================
+       3. Layout helpers
+       ========================================================================== */
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
 
-  .btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--text);
-  color: var(--bg);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: opacity 0.2s;
-  border: none; cursor: pointer;
-  }
-  .btn-primary:hover {
-  opacity: 1;
-  background: var(--accent-color);
-  color: var(--on-accent);
-}
+    .section {
+      padding: 6rem 0;
+      scroll-margin-top: var(--nav-height);
+    }
 
-  .btn-secondary {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent;
-  color: var(--text);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border);
-  transition: background 0.2s, color 0.2s;
-  cursor: pointer;
-  }
-  .btn-secondary:hover { background: var(--accent-light); }
+    .section--surface {
+      background: var(--surface);
+    }
 
-  /* SECTION HEADER */
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-color);
-    margin-bottom: 0.5rem;
-  }
-  .section-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(28px, 4vw, 38px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 3rem;
-  }
+    .section-label {
+      margin-bottom: 0.5rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
 
-  /* DIVIDER */
-  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .section-title {
+      margin-bottom: 3rem;
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
 
-  /* ABOUT */
-  #about { padding: 6rem 0; }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem;
-  }
-  .stat-number {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .section-title--compact {
+      margin-bottom: 1.5rem;
+    }
 
-  /* SKILLS */
-  #skills { padding: 6rem 0; background: var(--surface); }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-  .skill-group {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    background: var(--bg);
-  }
-  .skill-group-title {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1rem;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .tag.highlight {
-    background: var(--text);
-    color: var(--bg);
-  }
+    .section-title em {
+      font-style: italic;
+      color: var(--muted);
+    }
 
-  /* PROJECTS */
-  #projects { padding: 6rem 0; }
-  .projects-list { display: flex; flex-direction: column; gap: 1rem; }
-  .project-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.75rem 2rem;
-    background: var(--surface);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1.5rem;
-    align-items: start;
-    transition: border-color 0.2s;
-    text-decoration: none;
-    color: inherit;
-  }
-  .project-item:hover { 
-  border-color: var(--accent-color); 
-  }
-  .project-arrow:hover {
-  background: var(--accent-color);
-  color: var(--on-accent);
-  border-color: var(--accent-color);
-}
-  .project-type {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
-  .project-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    margin-bottom: 0.5rem;
-  }
-  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
-  .project-arrow {
-    width: 36px; height: 36px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted);
-    font-size: 16px;
-    flex-shrink: 0;
-    margin-top: 4px;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-  }
+    /* ==========================================================================
+       4. Components
+       ========================================================================== */
 
-  /* RESUME */
-  #resume { padding: 6rem 0; background: var(--surface); }
-  .resume-box {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 3rem;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap;
-  transition: border-color 0.2s;
-  }
-  .resume-box:hover {
-    border-color: var(--accent-color);
-  }
-  .resume-box h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    margin-bottom: 0.5rem;
-  }
-  .resume-box p { color: var(--muted); font-size: 15px; }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
 
-  /* CONTACT */
-  #contact { padding: 6rem 0; }
-  .contact-inner {
-    text-align: center;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-  .contact-inner .section-title { margin-bottom: 1rem; }
-  .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; }
-  .contact-links {
-    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-  }
+    .btn--primary {
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+    }
 
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-  }
+    .btn--primary:hover {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
 
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .nav-links.open {
+    .btn--secondary {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn--secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. Navigation
+       ========================================================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      height: var(--nav-height);
+      padding: 0 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav__logo {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav__links {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .nav__link {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav__link:hover {
+      color: var(--text);
+    }
+
+    .nav__link.is-active {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px
+    }
+
+    .nav__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .nav__toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+
+    /* ==========================================================================
+       6. Hero
+       ========================================================================== */
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: var(--nav-height);
+    }
+
+    .hero__inner {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2rem;
+      padding: 4px 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: var(--surface-hover);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero__title {
+      margin-bottom: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero__desc {
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       7. About
+       ========================================================================== */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 4rem;
+    }
+
+    .about__text p {
+      margin-bottom: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .stat-card__value {
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .stat-card__label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       8. Skills
+       ========================================================================== */
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+    }
+
+    .skill-group__title {
+      margin-bottom: 1rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       9. Projects
+       ========================================================================== */
+    .projects__list {
       display: flex;
       flex-direction: column;
-      position: fixed;
-      top: 56px; left: 0; right: 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-      gap: 1.25rem;
+      gap: 1rem;
     }
-    .hamburger { display: flex; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .project-item { grid-template-columns: 1fr; }
-    .resume-box { flex-direction: column; align-items: flex-start; }
-  }
 
-  @media (max-width: 480px) {
-    .skills-grid { grid-template-columns: 1fr; }
-    .hero-title { font-size: 38px; }
-  }
-</style>
+    .project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 1.5rem;
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    .project:hover {
+      border-color: var(--accent);
+    }
+
+    .project__type {
+      margin-bottom: 0.5rem;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .project__name {
+      margin-bottom: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 20px;
+    }
+
+    .project__desc {
+      margin-bottom: 1rem;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .project__link {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--muted);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .project__link:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* ==========================================================================
+       10. Resume
+       ========================================================================== */
+    .resume-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 3rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+
+    .resume-box:hover {
+      border-color: var(--accent);
+    }
+
+    .resume-box__title {
+      margin-bottom: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 28px;
+    }
+
+    .resume-box__meta {
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       11. Contact
+       ========================================================================== */
+    .contact {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .contact__text {
+      margin-bottom: 2.5rem;
+      color: var(--muted);
+    }
+
+    .contact__links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       12. Footer
+       ========================================================================== */
+    .footer {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       13. Responsive
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .nav__links {
+        display: none;
+      }
+
+      .nav__links.is-open {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .nav__toggle {
+        display: flex;
+      }
+
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .skills__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+      }
+
+      .resume-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__title {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#hero" class="nav-logo">EB.</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about" onclick="closeNav()">About</a></li>
-    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
-    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
-    <li><a href="#resume" onclick="closeNav()">Resume</a></li>
-    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
-  </ul>
-  <div style="display:flex; align-items:center; gap:12px;">
-    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="#hero" class="nav__logo">EB</a>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a class="nav__link" href="#about">About</a></li>
+      <li><a class="nav__link" href="#skills">Skills</a></li>
+      <li><a class="nav__link" href="#projects">Projects</a></li>
+      <li><a class="nav__link" href="#resume">Resume</a></li>
+      <li><a class="nav__link" href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="nav__toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
-  </div>
-</nav>
+  </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        Open to new opportunities
-      </div>
-      <h1 class="hero-title">
-        Quality Assurance<br><em>Engineer</em>
-      </h1>
-      <p class="hero-desc">
-        I ensure software works the way it should — across web, mobile, API, and database layers. Currently expanding into test automation to build faster, more reliable pipelines.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-primary">View My Work ↓</a>
-        <a href="#contact" class="btn-secondary">Get in Touch</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <main>
 
-<hr class="divider">
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <p class="section-label">About Me</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <h2 class="section-title" style="margin-bottom: 1.5rem;">A detail-oriented Tester<br><em style="font-family: 'DM Serif Display', serif; font-style: italic; color: var(--muted);">who loves breaking things.</em></h2>
-        <p>I got into QA because I enjoy exploring products and finding things that don’t work the way they should. There’s something satisfying about spotting a bug, reporting it and seeing it get fixed. 
-          <br> It feels like you’ve saved someone from a bad experience.</p>
-        <p>Based in Jakarta, currently testing Web, Mobile and API — and working my way into automation.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-number">1.5+</div>
-          <div class="stat-label">Year of QA Experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">4</div>
-          <div class="stat-label">Testing Domains</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">1000+</div>
-          <div class="stat-label">Bugs Reported</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">JKT</div>
-          <div class="stat-label">Based in Jakarta, ID</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <p class="section-label">Skills & Tools</p>
-    <h2 class="section-title">My testing toolkit</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-title">Testing Types</div>
-        <div class="tags">
-          <span class="tag">Web Testing</span>
-          <span class="tag">Mobile Testing</span>
-          <span class="tag">API Testing</span>
-          <span class="tag">Regression</span>
-          <span class="tag">Exploratory</span>
-          <span class="tag">Smoke</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Tools & Platforms</div>
-        <div class="tags">
-          <span class="tag">Postman</span>
-          <span class="tag">Jira</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Git</span>
-          <span class="tag">Chrome DevTools</span>
-          <span class="tag">TestRail</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Learning Now</div>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">Katalon Studio</span>
-          <span class="tag">Selenium</span>
-          <span class="tag">Playwright</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Methodology</div>
-        <div class="tags">
-          <span class="tag">Agile / Scrum</span>
-          <span class="tag">Test Planning</span>
-          <span class="tag">Bug Reporting</span>
-          <span class="tag">RTM</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Database</div>
-        <div class="tags">
-          <span class="tag">MySQL</span>
-          <span class="tag">SQL Queries</span>
-          <span class="tag">Data Validation</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title">Soft Skills</div>
-        <div class="tags">
-          <span class="tag">Attention to Detail</span>
-          <span class="tag">Documentation</span>
-          <span class="tag">Communication</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <p class="section-label">Projects</p>
-    <h2 class="section-title">Selected work</h2>
-    <div class="projects-list">
-      <div class="project-item">
-        <div>
-          <div class="project-type">Cross Platforms Testing</div>
-          <div class="project-name">Livin' Merchant — POS App</div>
-          <p class="project-desc">Manual regression and UAT testing for an Android POS application. Focused on transaction flows, notification accuracy, and data consistency between app and backend.</p>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">UAT</span>
-            <span class="tag">Regression</span>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__badge">
+            <span class="hero__dot"></span>
+            Open to new opportunities
+          </div>
+          <h1 class="hero__title">
+            Software<br><em>Quality Assurance</em>
+          </h1>
+          <p class="hero__desc">
+            I ensure software works the way it should — across web, mobile, API, and database layers. Currently expanding into test automation to build faster, more reliable pipelines.
+          </p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">View My Work ↓</a>
+            <a href="#contact" class="btn btn--secondary">Get in Touch</a>
           </div>
         </div>
-        <a href="https://www.bankmandiri.co.id/livin-merchant" target="_blank" class="project-arrow">↗</a>
       </div>
-      <div class="project-item">
-        <div>
-          <div class="project-type">Web & Mobile Testing</div>
-          <div class="project-name">Worxspace — Employee Portal App</div>
-          <p class="project-desc">End-to-end QA testing for Worxspace, an all-in-one internal company collaboration app covering messaging, task management, leave & approval, attendance, and company directory. Tested across Android, iOS, and web platforms with bug reporting managed via GitHub</p>
-          <div class="tags">
-            <span class="tag">Web Testing</span>
-            <span class="tag">Mobile Testing</span>
-            <span class="tag">API Testing</span>
-            <span class="tag">Regression</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">Functional Testing</span>
+    </section>
+
+    
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-label">About Me</p>
+        <div class="about__grid">
+          <div class="about__text">
+            <h2 class="section-title section-title--compact">
+              A detail-oriented Tester<br><em>who loves breaking things.</em>
+            </h2>
+            <p>
+              I got into QA because I enjoy exploring products and finding things that don’t work the way they should. There’s something satisfying about spotting a bug, reporting it and seeing it get fixed.
+              <br>It feels like you’ve saved someone from a bad experience.
+            </p>
+            <p>Based in Jakarta, currently testing Web, Mobile and API — and working my way into automation.</p>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-card__value">2</div>
+              <div class="stat-card__label">Years of QA Experience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">4</div>
+              <div class="stat-card__label">Testing Domains</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">500+</div>
+              <div class="stat-card__label">Bugs Reported</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">JKT</div>
+              <div class="stat-card__label">Based in Jakarta, ID</div>
+            </div>
           </div>
         </div>
-        <a href="https://worxspace.id" target="_blank" class="project-arrow">↗</a>
       </div>
-      <div class="project-item">
-        <div>
-          <div class="project-type">Web & Mobile Testing</div>
-          <div class="project-name">SecondHand — E-Commerce Platform</div>
-          <p class="project-desc">End-to-end manual testing of a multi-vendor e-commerce platform. Covered checkout flows, payment gateway integration, and cross-browser compatibility across 3 major browsers.</p>
-          <div class="tags">
-            <span class="tag">Test Cases</span>
-            <span class="tag">Bug Reports</span>
-            <span class="tag">Jira</span>
+    </section>
+
+    
+
+    <!-- Skills -->
+    <section class="section section--surface" id="skills">
+      <div class="container">
+        <p class="section-label">Skills &amp; Tools</p>
+        <h2 class="section-title">My testing toolkit</h2>
+
+        <div class="skills__grid">
+          <div class="skill-group">
+            <h3 class="skill-group__title">Testing Types</h3>
+            <div class="tags">
+              <span class="tag">Web Testing</span>
+              <span class="tag">Mobile Testing</span>
+              <span class="tag">API Testing</span>
+              <span class="tag">Regression</span>
+              <span class="tag">Exploratory</span>
+              <span class="tag">Smoke</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Tools &amp; Platforms</h3>
+            <div class="tags">
+              <span class="tag">Postman</span>
+              <span class="tag">Jira</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Git</span>
+              <span class="tag">Chrome DevTools</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Learning Now</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Katalon Studio</span>
+              <span class="tag">Selenium</span>
+              <span class="tag">Playwright</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Methodology</h3>
+            <div class="tags">
+              <span class="tag">Agile / Scrum</span>
+              <span class="tag">Test Planning</span>
+              <span class="tag">Bug Reporting</span>
+              <span class="tag">RTM</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Database</h3>
+            <div class="tags">
+              <span class="tag">MySQL</span>
+              <span class="tag">SQL Queries</span>
+              <span class="tag">Data Validation</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group__title">Soft Skills</h3>
+            <div class="tags">
+              <span class="tag">Attention to Detail</span>
+              <span class="tag">Documentation</span>
+              <span class="tag">Communication</span>
+            </div>
           </div>
         </div>
-        <!--<a href="https://worxspace.id" target="_blank" class="project-arrow">↗</a>-->
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<hr class="divider">
+    
 
-<!-- RESUME -->
-<section id="resume">
-  <div class="container">
-    <p class="section-label">Resume</p>
-    <h2 class="section-title">Download my CV</h2>
-    <div class="resume-box">
-      <div>
-        <h3>Erlangga — QA Engineer</h3>
-        <!-- Ganti href dengan path ke file CV kamu, misal: href="erlangga-cv.pdf" -->
-        <p>Last updated · 2026 · PDF format · 1 page</p>
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">Selected work</h2>
+
+        <div class="projects__list">
+          <article class="project">
+            <div>
+              <p class="project__type">Cross Platforms Testing</p>
+              <h3 class="project__name">Livin' Merchant — POS App</h3>
+              <p class="project__desc">Manual regression and UAT testing for an Android POS application. Focused on transaction flows, notification accuracy, and data consistency between app and backend.</p>
+              <div class="tags">
+                <span class="tag">Android</span>
+                <span class="tag">UAT</span>
+                <span class="tag">Regression</span>
+              </div>
+            </div>
+            <a href="https://www.bankmandiri.co.id/livin-merchant" class="project__link" target="_blank" rel="noopener noreferrer" aria-label="Visit Livin' Merchant website">↗</a>
+          </article>
+
+          <article class="project">
+            <div>
+              <p class="project__type">Web &amp; Mobile Testing</p>
+              <h3 class="project__name">Worxspace — Employee Portal App</h3>
+              <p class="project__desc">End-to-end QA testing for Worxspace, an all-in-one internal company collaboration app covering messaging, task management, leave &amp; approval, attendance, and company directory. Tested across Android, iOS, and web platforms with bug reporting managed via GitHub.</p>
+              <div class="tags">
+                <span class="tag">Web Testing</span>
+                <span class="tag">Mobile Testing</span>
+                <span class="tag">API Testing</span>
+                <span class="tag">Regression</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Functional Testing</span>
+              </div>
+            </div>
+            <a href="https://worxspace.id" class="project__link" target="_blank" rel="noopener noreferrer" aria-label="Visit Worxspace website">↗</a>
+          </article>
+
+          <article class="project">
+            <div>
+              <p class="project__type">Web &amp; Mobile Testing</p>
+              <h3 class="project__name">SecondHand — E-Commerce Platform</h3>
+              <p class="project__desc">End-to-end manual testing of a multi-vendor e-commerce platform. Covered checkout flows, payment gateway integration, and cross-browser compatibility across 3 major browsers.</p>
+              <div class="tags">
+                <span class="tag">Test Cases</span>
+                <span class="tag">Bug Reports</span>
+                <span class="tag">Jira</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-      <a href="CV Erlangga Baihaqi.pdf" class="btn-primary" download>Download CV ↓</a>
-    </div>
-  </div>
-</section>
+    </section>
 
-<hr class="divider">
+    
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <p class="section-label">Contact</p>
-      <h2 class="section-title">Let's Work<br><em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--muted)">Together.</em></h2>
-      <p>Open to QA Manual and Automation Roles <br> 
-        Remote, Hybrid, or On-Site in Jakarta</p>
-      <div class="contact-links">
-        <!-- Ganti dengan email, LinkedIn, dan GitHub kamu -->
-        <a href="mailto:erbaihaqii@gmail.com" class="btn-primary">Email ↗</a>
-        <a href="https://www.linkedin.com/in/erlangga-baihaqi/" class="btn-secondary" target="_blank">LinkedIn</a>
-        <a href="https://github.com/erlanggabaihaqi" class="btn-secondary" target="_blank">GitHub</a>
+    <!-- Resume -->
+    <section class="section section--surface" id="resume">
+      <div class="container">
+        <p class="section-label">Resume</p>
+        <h2 class="section-title">Download my CV</h2>
+
+        <div class="resume-box">
+          <div>
+            <h3 class="resume-box__title">Erlangga — QA Engineer</h3>
+            <p class="resume-box__meta">Last updated · 2026 · PDF format · 1 page</p>
+          </div>
+          <a href="CV-Erlangga-Baihaqi.pdf" class="btn btn--primary" download>Download CV ↓</a>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<footer>
-  <p>Erlangga Baihaqi · 2026</p>
-</footer>
+    
 
-<script>
-  history.scrollRestoration = 'manual';
-window.onbeforeunload = function() {
-  window.scrollTo(0, 0);
-};
-  function toggleNav() {
-    const nav = document.getElementById('navLinks');
-    nav.classList.toggle('open');
-  }
-  function closeNav() {
-    document.getElementById('navLinks').classList.remove('open');
-  }
-  document.addEventListener('click', function(e) {
-    const nav = document.getElementById('navLinks');
-    const hamburger = document.getElementById('hamburger');
-    if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-      nav.classList.remove('open');
-    }
-  });
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Let's Work<br><em>Together.</em></h2>
+          <p class="contact__text">
+            Open to QA Manual and Automation Roles<br>
+            Remote, Hybrid, or On-Site in Jakarta
+          </p>
+          <div class="contact__links">
+            <a href="mailto:erbaihaqii@gmail.com" class="btn btn--primary">Email ↗</a>
+            <a href="https://www.linkedin.com/in/erlangga-baihaqi/" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/erlanggabaihaqi" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  // Active nav on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-  let current = '';
-  
-  // Kalau udah di bottom page, force contact
-  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 10) {
-    current = 'contact';
-  } else {
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 80;
-      if (window.scrollY >= sectionTop) {
-        current = section.getAttribute('id');
+  </main>
+
+  <footer class="footer">
+    <p>Erlangga Baihaqi · 2026</p>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SCROLL_OFFSET = 80;
+
+      const navMenu = document.getElementById('navLinks');
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.querySelectorAll('.nav__link');
+      const sections = document.querySelectorAll('section[id]');
+      const lastSectionId = sections[sections.length - 1].id;
+
+      /* ---------- Always start at the hero section on (re)load ---------- */
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
       }
-    });
-  }
-  navLinks.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === '#' + current) {
-      link.classList.add('active');
-    }
-  });
-});
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
-function toggleTheme() {
-  const html = document.documentElement;
-  const btn = document.getElementById('themeToggle');
-  if (html.getAttribute('data-theme') === 'dark') {
-    html.removeAttribute('data-theme');
-    btn.innerHTML = '☀️ Light';
-    localStorage.setItem('theme', 'light');
-  } else {
-    html.setAttribute('data-theme', 'dark');
-    btn.innerHTML = '🌙 Dark';
-    localStorage.setItem('theme', 'dark');
-  }
-}
-</script>
+      /* ---------- Mobile menu ---------- */
+      function setMenuOpen(isOpen) {
+        navMenu.classList.toggle('is-open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      navToggle.addEventListener('click', () => {
+        setMenuOpen(!navMenu.classList.contains('is-open'));
+      });
+
+      navMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenuOpen(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.nav')) setMenuOpen(false);
+      });
+
+      /* ---------- Active nav link on scroll ---------- */
+      function getCurrentSectionId() {
+        const isAtPageBottom =
+          window.innerHeight + window.scrollY >= document.body.offsetHeight - 10;
+
+        // The last section is too short to reach its own scroll offset
+        if (isAtPageBottom) return lastSectionId;
+
+        let currentId = '';
+        sections.forEach((section) => {
+          if (window.scrollY >= section.offsetTop - SCROLL_OFFSET) {
+            currentId = section.id;
+          }
+        });
+        return currentId;
+      }
+
+      function updateActiveLink() {
+        const currentId = getCurrentSectionId();
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+      updateActiveLink();
+    })();
+  </script>
+
 </body>
 </html>
